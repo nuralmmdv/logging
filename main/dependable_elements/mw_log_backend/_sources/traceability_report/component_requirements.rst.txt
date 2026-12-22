@@ -44,7 +44,7 @@ Component Requirements
 
    .. pull-quote::
 
-      The component shall set the FD\_CLOEXEC (or O\_CLOEXEC) flag on all the file descriptors
+      The component shall set the FD_CLOEXEC (or O_CLOEXEC) flag on all the file descriptors
       it owns.
 
    .. raw:: html

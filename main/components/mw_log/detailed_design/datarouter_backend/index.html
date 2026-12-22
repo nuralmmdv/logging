@@ -36,13 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/css/score_design.css?v=f381fa98" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/needstable.css?v=7b67799e" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_style.css?v=92936fa5" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/modern.css?v=803738c0" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-needs/modern.css?v=c1bc121d" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -58,8 +57,6 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
     <script src="../../../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
     <script src="../../../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'components/mw_log/detailed_design/datarouter_backend/index';</script>
     <script>
@@ -531,7 +528,7 @@
 ----------------------------------------------------------------------------- -->
 <section id="safe-datarouter-backend">
 <h1>Safe Datarouter Backend<a class="headerlink" href="#safe-datarouter-backend" title="Link to this heading">#</a></h1>
-<div class="need_container docutils container" id="SNCB-2995e1b5">
+<div class="need_container docutils container" id="SNCB-b1fd89f7">
 <div class="pst-scrollable-table-container"><table class="need needs_grid_complex needs_layout_score needs_style_none needs_type_document table" id="doc__mw_log_datarouter_backend_design">
 <tbody>
 <tr class="head row-odd"><td class="head_left" colspan="2"><div class="needs_head_left line-block">
@@ -550,7 +547,8 @@
 </td>
 </tr>
 <tr class="meta row-even"><td class="meta" colspan="3"><div class="needs_meta_left line-block">
-<div class="line"><span><span><div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
+<div class="line"><span><span><div class="line"><span class="needs_bazel_module"><span class="needs_label">bazel_module: </span><span class="needs_data">score_logging</span></span></div>
+<div class="line"><span class="needs_version"><span class="needs_label">version: </span>1</span></div>
 </span></span></div>
 <div class="line"><span><div class="line">realizes: <span class="realizes"><span><a class="external_link reference external" href="https://eclipse-score.github.io/process_description//main/process_areas/implementation/implementation_workproducts.html#wp__sw_implementation">wp__sw_implementation</a></span></span></div>
 </span></div>
@@ -635,7 +633,7 @@ separate channel in the opposite direction is needed. On the highest level of
 abstraction we see the ASIL-B qualified client process on the one side and the
 datarouter process on the other</p>
 <p class="plantuml">
-<object data="../../../../_images/plantuml-4757b88ee889a2774ee0a9ae948eb1ac43466749.svg" type="image/svg+xml" style="width:2093px;height:291px;background:#FFFFFF;"></object></p>
+<object data="../../../../_images/plantuml-4757b88ee889a2774ee0a9ae948eb1ac43466749.svg" type="image/svg+xml" style="width:2104px;height:291px;background:#FFFFFF;"></object></p>
 <p>The logs are written by the client into shared memory and read-out by
 datarouter. Freedom of interference is ensured since the datarouter process has
 read-only access to the shared-memory. In order to reuse the logging buffers in
@@ -666,7 +664,7 @@ access to the ring buffer between Datarouter and the client.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">DataRouterRecorder</span></code> owns the <code class="docutils literal notranslate"><span class="pre">Backend</span></code> (here the <code class="docutils literal notranslate"><span class="pre">DataRouterBackend</span></code>), the
 <code class="docutils literal notranslate"><span class="pre">Configuration</span></code> and a <code class="docutils literal notranslate"><span class="pre">StatisticsReporter</span></code>:</p>
 <p class="plantuml">
-<object data="../../../../_images/plantuml-a64ad15ba2d04b0e0e630599edb473a08df53058.svg" type="image/svg+xml" style="width:1050px;height:868px;background:#FFFFFF;"></object></p>
+<object data="../../../../_images/plantuml-a64ad15ba2d04b0e0e630599edb473a08df53058.svg" type="image/svg+xml" style="width:1051px;height:868px;background:#FFFFFF;"></object></p>
 </section>
 <section id="verbose-logging-sequence">
 <h2>Verbose logging sequence<a class="headerlink" href="#verbose-logging-sequence" title="Link to this heading">#</a></h2>
@@ -678,7 +676,7 @@ to the flush of the slot into the shared memory.</p>
 below. The interface names of this diagram follow the convention of the
 <code class="docutils literal notranslate"><span class="pre">architectural_design</span></code> validation (caller and callee) and are not code interfaces.</p>
 <p class="plantuml">
-<object data="../../../../_images/plantuml-91b2018d66e2cf74a553e33df2efd24cdaa9a302.svg" type="image/svg+xml" style="width:544px;height:4200px;background:#FFFFFF;"></object></p>
+<object data="../../../../_images/plantuml-91b2018d66e2cf74a553e33df2efd24cdaa9a302.svg" type="image/svg+xml" style="width:544px;height:4202px;background:#FFFFFF;"></object></p>
 </section>
 <section id="activity-diagrams">
 <h2>Activity diagrams<a class="headerlink" href="#activity-diagrams" title="Link to this heading">#</a></h2>
@@ -703,7 +701,7 @@ variables.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">WriterFactory</span></code> creates the shared memory file, maps it and constructs the
 <code class="docutils literal notranslate"><span class="pre">SharedData</span></code> and the <code class="docutils literal notranslate"><span class="pre">SharedMemoryWriter</span></code>:</p>
 <p class="plantuml">
-<object data="../../../../_images/plantuml-7deb53c5b71914abe555d0b9b5aec1a83ddca316.svg" type="image/svg+xml" style="width:2232px;height:658px;background:#FFFFFF;"></object></p>
+<object data="../../../../_images/plantuml-7deb53c5b71914abe555d0b9b5aec1a83ddca316.svg" type="image/svg+xml" style="width:2235px;height:658px;background:#FFFFFF;"></object></p>
 <p>The <code class="docutils literal notranslate"><span class="pre">SharedMemoryWriter</span></code> has two main responsibilities. First is to register
 data types using <code class="docutils literal notranslate"><span class="pre">TryRegisterType()</span></code> and secondly to push instances of those
 types using <code class="docutils literal notranslate"><span class="pre">AllocAndWrite()</span></code>. Both aspects use the <code class="docutils literal notranslate"><span class="pre">WaitFreeAlternatingWriter</span></code>
@@ -807,7 +805,7 @@ readable without synchronization. Only after reading the remaining data from the
 ring buffer, should Datarouter unmap the shared memory page. Then the OS should
 free up the used resources.</p>
 <p class="plantuml">
-<object data="../../../../_images/plantuml-5436fc03fc05da265d85ea5a90fa3e70f0ca8b02.svg" type="image/svg+xml" style="width:1146px;height:1197px;background:#FFFFFF;"></object></p>
+<object data="../../../../_images/plantuml-5436fc03fc05da265d85ea5a90fa3e70f0ca8b02.svg" type="image/svg+xml" style="width:1149px;height:1198px;background:#FFFFFF;"></object></p>
 <p>The flow of <code class="docutils literal notranslate"><span class="pre">NotifyAcquisitionSetReader()</span></code> and <code class="docutils literal notranslate"><span class="pre">Read()</span></code>, including the detached
 mode, is shown below:</p>
 <p class="plantuml">
